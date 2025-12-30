@@ -1,0 +1,186 @@
+notepad
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crochet Quiz – Discover If Crochet Is Right for You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf7f4;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    p {
+      text-align: center;
+      font-size: 16px;
+    }
+    .answers button {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      background: #e6b8a2;
+      color: #333;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .answers button:hover {
+      background: #d89c7a;
+    }
+    .cta {
+      background: #7a4a2e;
+      color: #fff;
+      font-size: 18px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .cta:hover {
+      background: #5e3620;
+    }
+    .small {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <img id="image" src="https://images.unsplash.com/photo-1605365070248-299a182e3c71" alt="Crochet" />
+
+  <h2 id="question"></h2>
+  <p id="subtext"></p>
+
+  <div class="answers" id="answers"></div>
+
+</div>
+
+<script>
+const quiz = [
+  {
+    q: "Have you ever wanted to learn crochet?",
+    img: "https://images.unsplash.com/photo-1605365070248-299a182e3c71",
+    a: ["Yes, for a long time", "Recently became interested", "I’m just curious", "Not really"],
+  },
+  {
+    q: "What best describes you?",
+    img: "https://images.unsplash.com/photo-1590080877777-5c98f8f0c5d6",
+    a: ["Beginner", "Tried before, gave up", "I know the basics", "Experienced but want to improve"],
+  },
+  {
+    q: "What stops you from learning crochet today?",
+    img: "https://images.unsplash.com/photo-1615484477778-ca3b77940c25",
+    a: ["I don’t know where to start", "Too many confusing videos", "I think it’s hard", "Lack of time"],
+  },
+  {
+    q: "What would you love to create with crochet?",
+    img: "https://images.unsplash.com/photo-1616628182506-6e8f1a7a2f8f",
+    a: ["Clothes & accessories", "Home decor", "Gifts for loved ones", "All of the above"],
+  },
+  {
+    q: "How important is having a relaxing hobby?",
+    img: "https://images.unsplash.com/photo-1520975916090-3105956dac38",
+    a: ["Very important", "Somewhat important", "Nice but not essential", "I never thought about it"],
+  },
+  {
+    q: "Would you like to learn step by step, even as a beginner?",
+    img: "https://images.unsplash.com/photo-1620799139652-7153f6dbf5a2",
+    a: ["Yes, that’s what I need", "Probably", "Maybe", "Not sure"],
+  },
+  {
+    q: "Imagine creating beautiful crochet pieces with your own hands. How does that feel?",
+    img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf",
+    a: ["Exciting!", "Relaxing", "Empowering", "All of the above"],
+  },
+  {
+    q: "Would instant access to a beginner-friendly crochet course help you?",
+    img: "https://images.unsplash.com/photo-1617040619263-41c5a9ca7521",
+    a: ["Absolutely", "Yes", "Maybe", "I’m not sure"],
+  }
+];
+
+let step = 0;
+
+function loadQuestion() {
+  const q = quiz[step];
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("subtext").innerText = "This takes less than 60 seconds";
+  document.getElementById("image").src = q.img;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach(ans => {
+    const btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = next;
+    answers.appendChild(btn);
+  });
+}
+
+function next() {
+  step++;
+  if (step < quiz.length) {
+    loadQuestion();
+  } else {
+    showOffer();
+  }
+}
+
+function showOffer() {
+  document.getElementById("image").src =
+    "https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1";
+
+  document.getElementById("question").innerText =
+    "Your Result: Crochet Is Perfect For You 🧶";
+
+  document.getElementById("subtext").innerHTML =
+    "You don’t need talent or experience.<br><br>" +
+    "<strong>You just need the right guidance.</strong>";
+
+  document.getElementById("answers").innerHTML = `
+    <p>
+      Learn crochet step by step, even if you’re a total beginner.<br><br>
+      ✔ Easy-to-follow lessons<br>
+      ✔ Create beautiful handmade pieces<br>
+      ✔ Learn at your own pace<br>
+      ✔ Instant access
+    </p>
+
+    <button class="cta" onclick="window.location.href='https://YOUR-CHECKOUT-LINK-HERE'">
+      Start Learning Crochet Today – Only $10
+    </button>
+
+    <p class="small">
+      One-time payment • Instant access • 7-day money-back guarantee
+    </p>
+  `;
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
